@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patitas Felices - Veterinaria San Gil</title>
+    <!-- Fuente amigable y redondeada -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-pastel: #FFD1DC;
+            --lila-pastel: #E6E6FA;
+            --menta-pastel: #B2F2BB;
+            --crema-fondo: #FFF8E7;
+            --texto: #5D5454;
+            --blanco: #FFFFFF;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--crema-fondo);
+            color: var(--texto);
+            overflow-x: hidden;
+        }
+
+        /* --- Navegación --- */
+        nav {
+            background-color: var(--blanco);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--texto);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--texto);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff9fb2;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 5% 60px;
+            background: linear-gradient(180deg, var(--rosa-pastel) 0%, var(--crema-fondo) 100%);
+            min-height: 70vh;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #4a4a4a;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        .btn-cta {
+            background-color: var(--menta-pastel);
+            color: var(--texto);
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            background-color: #98e4a3;
+        }
+
+        /* --- Servicios --- */
+        #servicios {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #4a4a4a;
+        }
+
+        .grid-servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card-servicio {
+            background: var(--blanco);
+            padding: 40px 30px;
+            border-radius: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+        }
+
+        .card-servicio:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            border-color: var(--rosa-pastel);
+        }
+
+        .icon-servicio {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* --- Quiénes Somos --- */
+        #nosotros {
+            background-color: var(--blanco);
+            padding: 100px 5%;
+            margin: 40px 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 60px;
+        }
+
+        .nosotros-content {
+            flex: 1.2;
+            min-width: 300px;
+        }
+
+        .nosotros-img {
+            flex: 0.8;
+            min-width: 300px;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 20px 20px 0px var(--lila-pastel);
+            border: 8px solid var(--blanco);
+        }
+
+        .nosotros-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- Galería --- */
+        #galeria {
+            padding: 80px 5%;
+            background-color: var(--crema-fondo);
+        }
+
+        .grid-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .galeria-item {
+            width: 100%;
+            height: 300px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            background-color: var(--blanco);
+            border: 5px solid var(--blanco);
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- Contacto --- */
+        #contacto {
+            padding: 100px 5%;
+            text-align: center;
+            background: linear-gradient(0deg, var(--lila-pastel) 0%, var(--crema-fondo) 100%);
+        }
+
+        .contacto-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .info-item {
+            background: var(--blanco);
+            padding: 30px;
+            border-radius: 30px;
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+        }
+
+        .info-item h4 {
+            margin-bottom: 10px;
+            color: #4a4a4a;
+        }
+
+        .social-link {
+            text-decoration: none;
+            color: #E1306C;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--texto);
+            color: var(--crema-fondo);
+            text-align: center;
+            padding: 50px 5%;
+        }
+
+        /* --- Botón WhatsApp Flotante --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .nav-links { display: none; }
+            .section-title { font-size: 2rem; }
+            #nosotros { padding: 60px 5%; }
+            .nosotros-img { box-shadow: 10px 10px 0px var(--lila-pastel); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="logo">
+            <span>🐾</span> Patitas Felices
+        </div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#galeria">Galería</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="inicio" class="hero">
+        <h1>Donde cada peludito es familia.</h1>
+        <p>Expertos en estética y cuidado veterinario en el barrio Villa Olímpica de San Gil. ¡Tu confianza es nuestro mayor motor!</p>
+        <a href="https://wa.me/573113878731" target="_blank" class="btn-cta">🐾 Agendar Cita</a>
+    </header>
+
+    <!-- Servicios -->
+    <section id="servicios">
+        <h2 class="section-title">Nuestros Servicios Consentidos ✨</h2>
+        <div class="grid-servicios">
+            <div class="card-servicio">
+                <span class="icon-servicio">🛁</span>
+                <h3>Baño y Peluquería</h3>
+                <p>Cuidado delicado para caninos y felinos con productos de alta calidad.</p>
+            </div>
+            <div class="card-servicio">
+                <span class="icon-servicio">✂️</span>
+                <h3>Arreglo Estético</h3>
+                <p>Corte de uñas y estética profesional para que luzcan siempre hermosos.</p>
+            </div>
+            <div class="card-servicio">
+                <span class="icon-servicio">🩺</span>
+                <h3>Consulta Veterinaria</h3>
+                <p>Atención médica especializada para garantizar la salud de tus mascotas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiénes Somos -->
+    <section id="nosotros">
+        <div class="nosotros-img">
+            <img src="image_b2879b.jpg" alt="[Consulta veterinaria en Patitas Felices]">
+        </div>
+        <div class="nosotros-content">
+            <h2 class="section-title" style="text-align: left; margin-bottom: 25px;">Un sueño llamado Patitas Felices 💖</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px; line-height: 1.8;">
+                Hola, soy <strong>Valentina Torres</strong>. Desde hace 5 años, mi misión ha sido brindar un servicio excepcional en San Gil.
+            </p>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+                En el barrio Villa Olímpica, hemos construido más que una veterinaria: un hogar para tus mascotas. Nos especializamos en dar amor a través del cuidado, entendiendo que cada perro y gato tiene una personalidad única.
+            </p>
+        </div>
+    </section>
+
+    <!-- Galería Real -->
+    <section id="galeria">
+        <h2 class="section-title">Galería de Nuestros Amiguitos 📸</h2>
+        <div class="grid-galeria">
+            <div class="galeria-item">
+                <img src="image_b28abe.jpg" alt="[Mascota en spa]">
+            </div>
+            <div class="galeria-item">
+                <img src="image_b28a7e.jpg" alt="[Mascota en revisión]">
+            </div>
+            <div class="galeria-item">
+                <img src="image_b2875a.jpg" alt="[Sesión de peluquería]">
+            </div>
+            <div class="galeria-item">
+                <img src="image_b283fb.jpg" alt="[Perro feliz en Patitas Felices]">
+            </div>
+            <div class="galeria-item">
+                <img src="image_b283d7.jpg" alt="[Gatito en atención]">
+            </div>
+            <div class="galeria-item">
+                <img src="image_b2837b.jpg" alt="[Mascota después del servicio]">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+        <h2 class="section-title">¡Contáctanos hoy! 💌</h2>
+        <p style="font-size: 1.1rem;">Estamos en San Gil listos para atenderte.</p>
+        <div class="contacto-info">
+            <div class="info-item">
+                <h4>📍 Ubicación</h4>
+                <p>Barrio Villa Olímpica<br>San Gil, Santander</p>
+            </div>
+            <div class="info-item">
+                <h4>📸 Redes Sociales</h4>
+                <a href="https://instagram.com/susu.131609" target="_blank" class="social-link">@susu.131609</a>
+            </div>
+            <div class="info-item">
+                <h4>📞 WhatsApp</h4>
+                <p>311 387 8731</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="font-weight: 700; font-size: 1.2rem;">Patitas Felices 🐾</p>
+        <p style="font-size: 0.9rem; margin-top: 15px; opacity: 0.7;">
+            © 2026 | San Gil, Santander. Creado para Valentina Torres.
+        </p>
+    </footer>
+
+    <!-- Botón WhatsApp Flotante -->
+    <a href="https://wa.me/573113878731" class="whatsapp-float" target="_blank" title="Escríbenos por WhatsApp">
+        <svg viewBox="0 0 448 512" width="30" fill="white"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.2-8.5-44.2-27.1-16.4-14.6-27.4-32.7-30.6-38.1-3.2-5.5-.3-8.4 2.4-11.2 2.5-2.5 5.5-6.5 8.3-9.7 2.8-3.3 3.7-5.5 5.5-9.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.7 23.5 9.2 31.6 11.8 15.6 5 29.8 4.3 41 2.6 12.4-1.8 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+    </a>
+
+</body>
+</html>
